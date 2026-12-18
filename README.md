@@ -42,7 +42,7 @@ The experiment compared plain descriptions, photo, surveillance-camera and video
 
 - AMD EPYC 7763 CPU, ONNX Runtime CPUExecutionProvider, four intra-op threads, OPENBLAS_NUM_THREADS=1.
 - 120 sampled frames per 60-second clip, 240 total. Index size 495,087 bytes including metadata. Indexing took 44.72 s with weights already on disk. A clean repeat took 59.51 s and reproduced answers.json byte for byte.
-- Warm latency per query was 7.29 ms median and 8.69 ms p95 over 25 calls after one pass. Includes prompting, tokenization, text inference, scoring and selection. Excludes disk I/O, model loading and sheet rendering.
+- Warm latency per query was 7.29 ms median and 8.69 ms p95 over 25 calls after one pass. Includes prompting, tokenization, text inference, scoring and selection. This Excludes disk I/O, model loading and sheet rendering.
 - Search ran in a separate process. The sheet seeks the original videos only for review. verify.py checks vector norms, output order, winning rows, scores and a changed ID/query case.
 
 ## Sources
