@@ -1,0 +1,3 @@
+## Prediction recorded before changing retrieval
+
+The frozen four-video search placed Q06 in the hallway at 52.5 s. At native resolution the person is carrying a dark bag. At the start of the waiting-room clip a patterned pack rests on a black bench. It spans roughly 60 by 90 of 1920 by 1080 pixels, or just 7 by 19 when resized to 224 square. Its pattern occupies less than one CLIP patch in either dimension. The larger hallway bag may win on shape alone. I expect a local crop score combined with full-frame context to raise the best waiting-room match above the best hallway match. Compare their best scores and inspect the top frame for occlusion. Risk: a tight crop can lose the context that distinguishes similar bags.
