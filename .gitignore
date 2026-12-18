@@ -1,0 +1,10 @@
+*.mp4
+*.MP4
+*.zip
+*.onnx
+videos/
+index/
+weights/
+.env*
+.venv/
+__pycache__/
