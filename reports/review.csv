@@ -1,0 +1,21 @@
+id,split,expected,evidence
+Q01,calibration,FOUND,Multiple rows of seats in waiting room
+Q02,regression,FOUND,White bus crossing front of lot
+Q03,regression,FOUND,Cyclist in aisle between cars
+Q04,regression,FOUND,Person on pink bench beside window
+Q05,regression,FOUND,Pedestrian moves left after earlier foreground events
+Q06,calibration,FOUND,Camouflage bag on black bench
+Q07,regression,FOUND,Hydrant above parked car at far left
+Q08,regression,FOUND,Silver dispensers on left table
+Q09,regression,FOUND,Orange snack packets on table at lockers
+Q10,regression,FOUND,Red top left of the chairs
+Q11,regression,FOUND,Customer bent over floor bag
+Q12,regression,FOUND,Arm extended toward drinks
+Q13,regression,FOUND,Blue shirt rising from chair
+Q14,calibration,NOT_FOUND,Cyclist is outdoors and gym has people on foot
+Q15,calibration,FOUND,Sign on thin black pole at left of waiting room
+Q16,calibration,NOT_FOUND,Passing bus is white with dark stripes
+Q17,held-out,FOUND,Light bag beside seated person on black bench
+Q18,held-out,NOT_FOUND,No bright yellow helmet visible among hallway customers
+Q19,calibration,FOUND,Hands meet above snack table in hallway
+Q20,held-out,NOT_FOUND,No red bicycle by waiting room bench

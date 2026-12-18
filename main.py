@@ -12,6 +12,8 @@ import onnxruntime as ort
 from PIL import Image
 from tokenizers import Tokenizer
 
+from evidence import vivid
+from rejection import decide
 from regions import fuse, motion_features, moving_box, thumbnail, tiles
 
 MODEL = 'Xenova/clip-vit-base-patch32'
@@ -88,6 +90,7 @@ def index(args):
     model = encoder('vision')
     frames, crops = Batches(model), Batches(model)
     rows, regions, motion = [], [], []
+    colors = []
     for path in sorted(args.videos.iterdir()):
         if path.suffix.lower() != '.mp4':
             continue
@@ -96,6 +99,7 @@ def index(args):
             row = len(rows)
             rows.append([path.stem, t])
             image = frame.to_image()
+            colors.append(vivid(image))
             frames.add(image)
             current = thumbnail(image)
             box = moving_box(image.size, previous, current)
@@ -118,7 +122,7 @@ def index(args):
     args.out.mkdir(parents=True, exist_ok=True)
     frames.save(args.out / 'frames.npy')
     crops.save(args.out / 'regions.npy')
-    meta = dict(model=MODEL, revision=REV, fps=args.fps, frames=rows, regions=regions, motion=motion)
+    meta = dict(model=MODEL, revision=REV, fps=args.fps, frames=rows, regions=regions, motion=motion, colors=colors)
     (args.out / 'metadata.json').write_text(json.dumps(meta), encoding='utf8')
     print(json.dumps(dict(device='CPU', frames=len(rows), regions=len(regions),
                           seconds=perf_counter()-begin,
@@ -148,6 +152,9 @@ class Search:
         if (meta['model'], meta['revision']) != (MODEL, REV):
             raise ValueError('Incompatible index')
         self.rows = meta['frames']
+        if 'colors' not in meta:
+            raise ValueError('Rebuild the index using checkpoint 3 before searching')
+        self.colors = np.asarray(meta['colors'])
         self.matrix = np.load(folder / 'frames.npy', allow_pickle=False)
         self.local = np.load(folder / 'regions.npy', allow_pickle=False)
         self.parents = np.array([r[0] for r in meta['regions']])
@@ -215,12 +222,18 @@ class Search:
                     scores[ids] += .025 * strength / max(1., strength.max())
         return scores
 
-    def answer(self, q):
+    def evaluate(self, q):
         scores = self.scores(q['text'])
-        i = int(scores.argmax())
+        phrase = visual_prompt(q['text']).removeprefix('a photo of ')
+        i, score, reason = decide(self, phrase, scores)
+        if reason:
+            return dict(id=q['id'], status='NOT_FOUND'), reason
         video, t = self.rows[i]
         return dict(id=q['id'], status='FOUND', video_id=video,
-                    time_s=round(t, 6), score=round(float(scores[i]), 6))
+                    time_s=round(t, 6), score=round(score, 6)), ''
+
+    def answer(self, q):
+        return self.evaluate(q)[0]
 
 
 def search(args):

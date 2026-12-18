@@ -35,9 +35,9 @@ def render(folder, queries, before, after, output):
     paths = {p.stem: p for p in folder.iterdir() if p.suffix.lower() == '.mp4'}
     sheet = Image.new('RGB', (1280, 152 + 440 * len(queries)), INK)
     draw = ImageDraw.Draw(sheet)
-    label(draw, 24, 16, '02    /    Search for details', 32)
-    label(draw, 24, 65, 'FROZEN   /   Full frame', 19, MUTED)
-    label(draw, 648, 65, 'UPDATED   /   Full frame and local evidence', 19, GREEN)
+    label(draw, 24, 16, '03    /    Checking for absent evidence', 32)
+    label(draw, 24, 65, 'FROZEN   /   Checkpoint 2', 19, MUTED)
+    label(draw, 648, 65, 'UPDATED   /   Checkpoint 3', 19, GREEN)
     for i, (q, old, new) in enumerate(zip(queries, before, after, strict=True)):
         if not q['id'] == old['id'] == new['id']:
             raise ValueError('Query order differs between runs')
@@ -46,6 +46,11 @@ def render(folder, queries, before, after, output):
         label(draw, 24, y+12, str(q['id']), 20, GREEN)
         label(draw, 97, y+12, q['text'], 19)
         for x, a, color in [(24, old, MUTED), (648, new, GREEN)]:
+            if a['status'] == 'NOT_FOUND':
+                draw.rectangle((x, y+48, x+607, y+389), fill='#1C344B')
+                label(draw, x+28, y+177, 'NOT_FOUND', 26, GREEN)
+                label(draw, x+28, y+225, 'See reports/decisions.csv for the evidence check.', 17)
+                continue
             frame = extract(paths[a['video_id']], a['time_s'])
             fitted = ImageOps.pad(frame, (608,342), color='black')
             sheet.paste(fitted, (x, y+48))

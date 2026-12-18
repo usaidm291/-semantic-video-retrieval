@@ -1,3 +1,9 @@
+# Checkpoint 3 · Recognizing absent evidence
+
+- Preserved the frozen four-video results for all 20 questions before editing.
+- Added scene consistency, vivid colour support and a short-window handoff heuristic. Rebuild the index for the new colour features.
+- Added checks for rejection schema, a comparison table, a paired contact sheet and offline tests. The previous checkpoint is available in Git history.
+
 # Changelog
 
 ## Checkpoint 2 · Search for details

@@ -1,0 +1,21 @@
+id,split,expected,old_video,old_seconds,old_score,new_status,new_video,new_seconds,new_score,decision,evidence
+Q01,calibration,FOUND,V1,10.5,0.31112,FOUND,V1,10.5,0.31112,retained,Multiple rows of seats in waiting room
+Q02,regression,FOUND,V2,16.5,0.294386,FOUND,V2,16.5,0.294386,retained,White bus crossing front of lot
+Q03,regression,FOUND,V2,35.0,0.290386,FOUND,V2,35.0,0.290386,retained,Cyclist in aisle between cars
+Q04,regression,FOUND,V1,9.5,0.235966,FOUND,V1,9.5,0.235966,retained,Person on pink bench beside window
+Q05,regression,FOUND,V2,55.5,0.258204,FOUND,V2,55.5,0.258204,retained,Pedestrian moves left after earlier foreground events
+Q06,calibration,FOUND,V1,23.5,0.232601,FOUND,V1,23.5,0.232601,retained,Camouflage bag on black bench
+Q07,regression,FOUND,V2,36.0,0.277774,FOUND,V2,36.0,0.277774,retained,Hydrant above parked car at far left
+Q08,regression,FOUND,V3,10.0,0.2513,FOUND,V3,10.0,0.2513,retained,Silver dispensers on left table
+Q09,regression,FOUND,V4,0.0,0.25195,FOUND,V4,0.0,0.25195,retained,Orange snack packets on table at lockers
+Q10,regression,FOUND,V3,10.0,0.256657,FOUND,V3,10.0,0.256657,retained,Red top left of the chairs
+Q11,regression,FOUND,V4,29.0,0.233545,FOUND,V4,29.0,0.233545,retained,Customer bent over floor bag
+Q12,regression,FOUND,V3,43.5,0.313059,FOUND,V3,43.5,0.313059,retained,Arm extended toward drinks
+Q13,regression,FOUND,V4,9.5,0.29734,FOUND,V4,9.5,0.29734,retained,Blue shirt rising from chair
+Q14,calibration,NOT_FOUND,V2,35.0,0.266679,NOT_FOUND,,,,scene conflict (object gap 0.0354),Cyclist is outdoors and gym has people on foot
+Q15,calibration,FOUND,V4,20.0,0.244885,FOUND,V1,20.0,0.239525,retained,Sign on thin black pole at left of waiting room
+Q16,calibration,NOT_FOUND,V2,20.5,0.280338,NOT_FOUND,,,,bright yellow support 0/256,Passing bus is white with dark stripes
+Q17,held-out,FOUND,V1,20.0,0.229795,FOUND,V1,20.0,0.229795,retained,Light bag beside seated person on black bench
+Q18,held-out,NOT_FOUND,V4,30.0,0.292848,NOT_FOUND,,,,bright yellow support 0/256,No bright yellow helmet visible among hallway customers
+Q19,calibration,FOUND,V1,43.0,0.27085,FOUND,V4,51.5,0.278451,retained,Hands meet above snack table in hallway
+Q20,held-out,NOT_FOUND,V1,17.0,0.271125,NOT_FOUND,,,,scene conflict (object gap 0.0547),No red bicycle by waiting room bench
