@@ -1,3 +1,9 @@
+# Checkpoint 4 · Repeated search
+
+- Extended the query list to 24. Preserved checkpoint 3 results for the original list in reports/stage3 and reran its search on all 24 questions in baseline.json.
+- Added within-clip before/after constraints, completed-rise evidence and temporal regression tests.
+- Added bounded text embedding reuse and a matched uncached control. Saved cold and warm timings, both answer sets and a frame comparison. Index format and CLI are unchanged.
+
 # Checkpoint 3 · Recognizing absent evidence
 
 - Preserved the frozen four-video results for all 20 questions before editing.

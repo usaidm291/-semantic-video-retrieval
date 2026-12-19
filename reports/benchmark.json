@@ -1,0 +1,24 @@
+{
+  "uncached": {
+    "median_ms": 68.644513,
+    "p95_ms": 192.33535899999995,
+    "calls": 120,
+    "timed_hits": 0,
+    "timed_misses": 320,
+    "entries": 0,
+    "capacity": 0,
+    "cold_first_ms": 1661.754317,
+    "cold_list_ms": 3537.547001
+  },
+  "cached": {
+    "median_ms": 0.3371225,
+    "p95_ms": 0.9525607499999997,
+    "calls": 120,
+    "timed_hits": 320,
+    "timed_misses": 0,
+    "entries": 62,
+    "capacity": 256,
+    "cold_first_ms": 1383.266319,
+    "cold_list_ms": 2912.374935
+  }
+}

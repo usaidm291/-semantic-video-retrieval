@@ -9,5 +9,5 @@ V2  52s  https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-15/14
 V3  75s  https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-11/13/2018-03-11.13-50-00.13-54-59.school.G330.r13.avi
 V4  45s  https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-12/10/2018-03-12.10-00-01.10-05-01.school.G423.r13.avi
 
-Checkpoint 2 contact sheets use selected frames from these AI2SEE excerpts.
+Checkpoint 2–4 contact sheets use selected frames from these AI2SEE excerpts.
 Frames were resized, cropped for detail review and labelled with scores, ranks or times.

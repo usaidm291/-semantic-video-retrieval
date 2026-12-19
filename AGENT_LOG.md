@@ -18,3 +18,10 @@
 - Instruction (summary) — run the checkpoint 2 code before edits, check the footage, add rejection and evaluate on separate questions.
 - Check — the frozen search ranked the wrong-colour school bus above the real backpack. The coding agent checked the source footage, compared scene and subject rankings and tested the colour check on synthetic white and yellow images. It also inspected the handoff frame sequence. Baseline outputs were visible before the split.
 - Decision — keep the previous ranking when no evidence conflicts. Test the new rules on three reserved questions and report the earlier questions separately. Keep the prior reports under reports/stage2.
+
+## Checkpoint 4 · AI assistance
+
+- Task delegated to OpenAI Codex — implement event ordering and repeated search, run the four clips and check the patch against checkpoint 3. The agent wrote the code, tests and report and ran the experiments.
+- Inspection — the agent compared predictions with the source frames. For Q23 the old model selected the bend at 29 s. Selecting a later full-frame match alone gave 54 s, when the customer was already leaning forward. The bag was still on the floor at 35 s and had reached the shoulder by 37 s.
+- Change — add a delay after sustained upward motion for queries about the completed posture. Check that a single motion spike and a clip boundary cannot trigger it. This was developed on the public clips.
+- Caching — accept prompt vector reuse only after comparing the complete outputs with caching disabled. Check the timed query order, percentiles and behavior when IDs are replaced or reused.

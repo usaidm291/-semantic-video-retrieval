@@ -1,5 +1,6 @@
 """Index silent MP4s and retrieve a frame per query with quantized CLIP."""
 import argparse
+from functools import lru_cache
 import json
 import os
 import re
@@ -12,9 +13,12 @@ import onnxruntime as ort
 from PIL import Image
 from tokenizers import Tokenizer
 
-from evidence import vivid
-from rejection import decide
+from evidence import COLORS, vivid
+from rejection import decide, BRIGHT, MIN_PIXELS
+from temporal import split_order, ordered_search
 from regions import fuse, motion_features, moving_box, thumbnail, tiles
+
+ort.disable_telemetry_events()
 
 MODEL = 'Xenova/clip-vit-base-patch32'
 REV = '6b7c523703ae26e39be4b03774966f8571c7f523'
@@ -147,11 +151,12 @@ RISE = re.compile(r'\b(?:get(?:ting|s)? up|stand(?:s|ing)? up|ris(?:e|es|ing) fr
 
 
 class Search:
-    def __init__(self, folder):
+    def __init__(self, folder, cache_size=256):
         meta = json.loads((folder / 'metadata.json').read_text(encoding='utf8'))
         if (meta['model'], meta['revision']) != (MODEL, REV):
             raise ValueError('Incompatible index')
         self.rows = meta['frames']
+        self.fps = meta['fps']
         if 'colors' not in meta:
             raise ValueError('Rebuild the index using checkpoint 3 before searching')
         self.colors = np.asarray(meta['colors'])
@@ -171,7 +176,10 @@ class Search:
         self.tokenizer.enable_truncation(max_length=77)
         self.text = encoder('text')
 
-    def embed(self, prompt):
+        # Per-instance cache, scoped to this model. A zero limit is the benchmark control.
+        self.embed = lru_cache(maxsize=cache_size)(self._encode_text)
+
+    def _encode_text(self, prompt):
         ids = np.array([self.tokenizer.encode(prompt).ids], dtype=np.int64)
         return unit(self.text.run(None, {'input_ids': ids})[0])[0]
 
@@ -223,6 +231,20 @@ class Search:
         return scores
 
     def evaluate(self, q):
+        clauses = split_order(q['text'])
+        if clauses:
+            match = ordered_search(self, clauses)
+            if match is None:
+                return dict(id=q['id'], status='NOT_FOUND'), 'no supported sequence'
+            i, score, peaks = match
+            color = BRIGHT.search(clauses[0])
+            if color and self.colors[i, COLORS.index(color[1])] < MIN_PIXELS:
+                return dict(id=q['id'], status='NOT_FOUND'), 'insufficient colour support'
+            video, t = self.rows[i]
+            ref_times = ', '.join(str(self.rows[j][1]) for j in peaks)
+            return (dict(id=q['id'], status='FOUND', video_id=video,
+                         time_s=round(t, 6), score=round(score, 6)),
+                    f'{clauses[1]} {ref_times} s in {video}')
         scores = self.scores(q['text'])
         phrase = visual_prompt(q['text']).removeprefix('a photo of ')
         i, score, reason = decide(self, phrase, scores)
@@ -238,7 +260,7 @@ class Search:
 
 def search(args):
     queries = json.loads(args.queries.read_text(encoding='utf8'))
-    engine = Search(args.index)
+    engine = Search(args.index, cache_size=0 if args.no_cache else 256)
     answers = [engine.answer(q) for q in queries]
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(answers, indent=2) + '\n', encoding='utf8')
@@ -263,6 +285,7 @@ if __name__ == '__main__':
         if func is index:
             sub.add_argument('--fps', type=float, default=2)
         else:
+            sub.add_argument('--no-cache', action='store_true')
             sub.add_argument('--benchmark', action='store_true')
     args = parser.parse_args()
     args.run(args)

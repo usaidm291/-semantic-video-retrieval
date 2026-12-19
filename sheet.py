@@ -35,21 +35,21 @@ def render(folder, queries, before, after, output):
     paths = {p.stem: p for p in folder.iterdir() if p.suffix.lower() == '.mp4'}
     sheet = Image.new('RGB', (1280, 152 + 440 * len(queries)), INK)
     draw = ImageDraw.Draw(sheet)
-    label(draw, 24, 16, '03    /    Checking for absent evidence', 32)
-    label(draw, 24, 65, 'FROZEN   /   Checkpoint 2', 19, MUTED)
-    label(draw, 648, 65, 'UPDATED   /   Checkpoint 3', 19, GREEN)
+    label(draw, 24, 16, '04    /    Event order and repeated search', 32)
+    label(draw, 24, 65, 'FROZEN   /   Checkpoint 3', 19, MUTED)
+    label(draw, 648, 65, 'UPDATED   /   Checkpoint 4', 19, GREEN)
     for i, (q, old, new) in enumerate(zip(queries, before, after, strict=True)):
         if not q['id'] == old['id'] == new['id']:
             raise ValueError('Query order differs between runs')
         y = 104 + i*440
         draw.line((24, y, 1256, y), fill='#3B536C')
         label(draw, 24, y+12, str(q['id']), 20, GREEN)
-        label(draw, 97, y+12, q['text'], 19)
+        label(draw, 97, y+12, q['text'], 16 if len(q['text']) > 110 else 19)
         for x, a, color in [(24, old, MUTED), (648, new, GREEN)]:
             if a['status'] == 'NOT_FOUND':
                 draw.rectangle((x, y+48, x+607, y+389), fill='#1C344B')
                 label(draw, x+28, y+177, 'NOT_FOUND', 26, GREEN)
-                label(draw, x+28, y+225, 'See reports/decisions.csv for the evidence check.', 17)
+                label(draw, x+28, y+225, 'See reports/comparison.csv for the evidence check.', 17)
                 continue
             frame = extract(paths[a['video_id']], a['time_s'])
             fitted = ImageOps.pad(frame, (608,342), color='black')
@@ -59,6 +59,12 @@ def render(folder, queries, before, after, output):
     label(draw, 24, sheet.height-40,
           'MEVA  /  Kitware and IARPA  /  CC BY 4.0   ·   AI2SEE excerpts, resized and labelled. See CREDIT.txt.', 15, MUTED)
     sheet.save(output, quality=93)
+    if len(queries) >= 4:
+        start = 104 + 440*(len(queries)-4)
+        excerpt = Image.new('RGB',(sheet.width,104+sheet.height-start),INK)
+        excerpt.paste(sheet.crop((0,0,sheet.width,104)))
+        excerpt.paste(sheet.crop((0,start,sheet.width,sheet.height)),(0,104))
+        excerpt.save(output.with_name('last_four.jpg'),quality=94)
 
 
 if __name__ == '__main__':
